@@ -21,7 +21,7 @@ Resources:
     Properties:
       Name: accesstwin-copilot-vertex
       Description: Dedicated server-side Vertex credential
-      GenerateSecretString: { PasswordLength: 32 }
+      SecretString: '{"status":"unconfigured"}'
   Logs:
     Type: AWS::Logs::LogGroup
     Properties:
