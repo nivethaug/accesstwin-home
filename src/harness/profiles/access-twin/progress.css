@@ -1,0 +1,51 @@
+.workflow {
+  margin: 10px 0;
+  padding: 7px 9px;
+  background: #f2f6ff;
+  border-radius: 8px;
+  color: #3c5278;
+  font-weight: 600;
+  font-size: 11px;
+  line-height: 1.45;
+}
+.workflow > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+}
+.workflow b {
+  color: #214fbd;
+}
+.workflow b:before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background: currentColor;
+  border-radius: 50%;
+  margin: 0 6px 1px 0;
+}
+.workflow[data-warning="true"] {
+  background: #fff7e7;
+  color: #755121;
+}
+.workflow[data-warning="true"] b {
+  color: #92540c;
+}
+.workflow small {
+  display: block;
+  margin: 3px 0;
+  font: inherit;
+  overflow-wrap: anywhere;
+  color: inherit;
+}
+.workflow button {
+  font-size: 11px;
+  min-height: 24px;
+  padding: 2px 6px;
+  background: white;
+  color: #214fbd;
+  border-radius: 5px;
+  border: 1px solid #d6e0f6;
+}

@@ -1,0 +1,510 @@
+.sim aside {
+  width: 318px;
+  padding: 22px;
+  flex-shrink: 0;
+}
+.simTitle,
+.heading,
+.routebar,
+.pad,
+.nums,
+.totals,
+.compare,
+.cam,
+.seg,
+.sim summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.simTitle h2 {
+  font-size: 18px;
+  margin: 4px 0 16px;
+  overflow-wrap: anywhere;
+}
+.seg {
+  background: #eef2f8;
+  border-radius: 11px;
+  padding: 4px;
+  gap: 2px;
+}
+.seg button {
+  font-size: 13px;
+  flex: 1;
+  white-space: nowrap;
+  color: #53657f;
+  padding: 9px 12px;
+}
+.seg button[aria-pressed="true"] {
+  background: white;
+  box-shadow: 0 2px 4px #34496518;
+  color: var(--blue);
+}
+.heading {
+  font-weight: 800;
+  margin: 20px 0 10px;
+}
+.heading span,
+.dest span,
+.routebar span,
+.nums label {
+  font-size: 12px;
+  color: #64748b;
+  font-weight: 550;
+}
+.nums label {
+  flex: 1;
+  min-width: 0;
+}
+.nums input {
+  background: white;
+  border: 1px solid #d8e0eb;
+  border-radius: 9px;
+  font-size: 15px;
+  color: #15294a;
+  padding: 8px;
+  width: 100%;
+  display: block;
+  margin: 5px 0;
+  font-weight: 700;
+}
+.sim .meta,
+.sim details p,
+.warning {
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 12px 0;
+}
+.sim .dest {
+  width: 100%;
+  font-size: 13px;
+  justify-content: start;
+  padding: 11px 9px;
+  margin: 3px 0;
+}
+.dest span {
+  margin-left: auto;
+  font-size: 11px;
+}
+.dest b {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+.pass {
+  background: #009676;
+}
+.fail {
+  background: #d94756;
+}
+.dest[aria-pressed="true"],
+.compare button[aria-pressed="true"] {
+  background: #ebf2ff;
+  color: #235ce1;
+  box-shadow: inset 0 0 0 1px #bed4ff;
+}
+.sim .wide {
+  width: 100%;
+  margin: 16px 0 6px;
+}
+.warning {
+  padding: 10px;
+  background: #fff5e5;
+  color: #935207;
+  border-radius: 10px;
+}
+.cam,
+.routebar,
+.pad {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #fff;
+  border-radius: 15px;
+  box-shadow: 0 4px 18px #27395814;
+  z-index: 1;
+  padding: 5px;
+  max-width: 98%;
+}
+.cam {
+  top: 18px;
+}
+.cam .seg {
+  background: white;
+  padding: 0;
+}
+.cam .seg button[aria-pressed="true"] {
+  background: #eaf1ff;
+  box-shadow: none;
+}
+.pad {
+  bottom: 18px;
+  touch-action: none;
+  user-select: none;
+}
+.pad button {
+  background: #f1f5fd;
+  width: 50px;
+  height: 43px;
+  touch-action: none;
+  color: #2251bd;
+}
+.pad button:active {
+  background: #215aea;
+  color: #fff;
+}
+.routebar {
+  bottom: 82px;
+  padding: 7px 12px 7px 16px;
+  min-width: 245px;
+  gap: 7px;
+  font-size: 13px;
+}
+.routebar div {
+  flex: 1;
+}
+.routebar span {
+  display: block;
+  max-width: 250px;
+}
+.routebar button {
+  background: #eff4fa;
+}
+.routebar button:first-of-type {
+  color: white;
+  background: #285ce4;
+}
+.sim summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 13px;
+  padding: 13px 0;
+}
+.sim details {
+  border-bottom: 1px solid var(--line);
+}
+.totals {
+  margin: 12px 0;
+}
+.measurementChecklist {
+  margin-top: 14px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.measurementChecklist h3 {
+  font-weight: 800;
+  font-size: 13px;
+}
+.measurementChecklist li {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  margin: 9px 0;
+  font-size: 12px;
+}
+.measurementChecklist li span {
+  flex: 0 0 46px;
+  font-weight: 750;
+  padding: 3px 4px;
+  font-size: 10px;
+  border-radius: 5px;
+  text-align: center;
+}
+.readyCheck {
+  color: #00634d;
+  background: #ddf7ef;
+}
+.pendingCheck {
+  color: #8d4b02;
+  background: #fff2d6;
+}
+.measurementChecklist li small,
+.assessmentReport td small {
+  display: block;
+  text-align: left;
+  background: transparent;
+  color: #52647d;
+  padding: 0;
+  font-weight: 500;
+  margin-top: 2px;
+}
+.assessmentReport {
+  width: min(800px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  margin: auto;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 24px;
+  background: white;
+  color: #182a44;
+  line-height: 1.5;
+}
+.assessmentReport::backdrop {
+  background: #13254473;
+}
+.assessmentActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.assessmentReport h1 {
+  font-size: 23px;
+  line-height: 1.3;
+  font-weight: 800;
+}
+.assessmentReport h3 {
+  font-size: 15px;
+  font-weight: 800;
+  margin-top: 20px;
+}
+.assessmentReport .measurementChecklist h3 {
+  margin-top: 0;
+}
+.assessmentReport p {
+  margin: 8px 0;
+  font-size: 13px;
+}
+.assessmentReport table {
+  width: 100%;
+  margin: 12px 0;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+.assessmentReport td,
+.assessmentReport th {
+  border: 1px solid #c8d2e0;
+  padding: 7px;
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+.assessmentReport th {
+  font-weight: 800;
+  background: #eef2f8;
+}
+@media print {
+  body:has(> .assessmentReport[open]) > :not(.assessmentReport) {
+    display: none !important;
+  }
+  .assessmentReport[open] {
+    position: static;
+    width: 100%;
+    max-width: none;
+    height: auto;
+    max-height: none;
+    overflow: visible;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    color: #111;
+  }
+  .assessmentReport::backdrop,
+  .assessmentActions {
+    display: none;
+  }
+  .assessmentReport tr,
+  .assessmentReport li {
+    break-inside: avoid;
+  }
+  .assessmentReport h3 {
+    break-after: avoid;
+  }
+}
+.totals span,
+.sim small {
+  font-size: 10px;
+  font-weight: 850;
+  padding: 5px 7px;
+  border-radius: 6px;
+}
+.PASS {
+  background: #ddf7ef;
+  color: #00634d;
+}
+.FAIL {
+  background: #ffe8e9;
+  color: #b3293c;
+}
+.MEASURE {
+  background: #fff2d6;
+  color: #8d4b02;
+}
+.compare button {
+  flex: 1;
+  display: grid;
+  font-size: 12px;
+  gap: 4px;
+  margin-top: 14px;
+  border: 1px solid var(--line);
+  padding: 14px 6px;
+}
+.compare strong {
+  font-size: 17px;
+}
+.sim select {
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+@media (max-width: 950px) {
+  .tabs button {
+    width: 95px;
+  }
+  .brand span {
+    display: none;
+  }
+  .sim aside {
+    width: 280px;
+    padding: 15px;
+  }
+}
+@media (max-width: 760px) {
+  .sim aside {
+    width: min(320px, 93vw);
+    box-shadow: 0 0 0 100vw #1325443d;
+  }
+  .seg button {
+    font-size: 11px;
+    padding: 10px 7px;
+  }
+  .cam {
+    top: 10px;
+  }
+  .cam > button {
+    padding: 7px;
+  }
+  .pad {
+    bottom: 10px;
+  }
+  .routebar {
+    bottom: 72px;
+  }
+  .tabs button {
+    width: 96px;
+  }
+}
+@media (max-height: 540px) {
+  .routebar {
+    left: 10px;
+    transform: none;
+    bottom: 10px;
+  }
+  .pad {
+    right: 10px;
+    left: auto;
+    transform: none;
+  }
+}
+.sim article.three {
+  display: flex;
+  flex-direction: column;
+  background: radial-gradient(ellipse at 45% 22%, #fbfcff, #e4ebf4);
+  isolation: isolate;
+}
+.sim article.three > div:has(> div > canvas) {
+  min-height: 0;
+  flex: 1;
+  z-index: 0;
+}
+.viewModes {
+  background: white;
+  border-bottom: 1px solid var(--line);
+  padding: 9px 18px;
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  z-index: 6;
+}
+.viewModes .seg button {
+  font-size: 12px;
+  padding: 7px 15px;
+}
+.sim .cam {
+  top: 74px;
+  z-index: 6;
+}
+.spaceTag {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  border-radius: 7px;
+  background: #ffffffed;
+  color: #18293d;
+  box-shadow: 0 2px 8px #30261c29;
+  border: 1px solid #fff8;
+  padding: 4px 9px;
+  font-size: 12px;
+  font-weight: 800;
+  user-select: none;
+}
+.spaceTag i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+.spaceTag.denied {
+  background: #c32638;
+  color: white;
+  font-size: 12px;
+  border-color: #fedede;
+}
+.visualOnly {
+  position: absolute;
+  bottom: 23px;
+  left: 16px;
+  color: #50647b;
+  font-size: 11px;
+  font-weight: 700;
+  pointer-events: none;
+}
+@media (max-width: 950px) {
+  .viewModes {
+    padding: 7px 5px;
+  }
+  .viewModes .seg button {
+    padding: 7px;
+    font-size: 11px;
+  }
+  .sim .cam {
+    top: 64px;
+  }
+  .visualOnly {
+    bottom: 141px;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    background: #ffffffbb;
+    border-radius: 10px;
+    padding: 2px 8px;
+  }
+  .spaceTag {
+    font-size: 10px;
+    padding: 3px 5px;
+    gap: 3px;
+  }
+  .spaceTag.denied {
+    font-size: 10px;
+  }
+}
+@media (max-width: 380px) {
+  .viewModes .seg button {
+    font-size: 10px;
+    padding: 5px;
+  }
+  .spaceTag {
+    font-size: 9px;
+  }
+}
+@media (max-height: 540px) {
+  .sim .cam {
+    top: 60px;
+  }
+  .visualOnly {
+    bottom: 68px;
+  }
+}

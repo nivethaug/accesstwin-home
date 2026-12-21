@@ -1,0 +1,218 @@
+.copilotLaunch {
+  color: #1b52d4;
+  background: #eef4ff;
+  border: 1px solid #dae5fc;
+}
+.copilot {
+  margin: 0;
+  padding: 0;
+  position: fixed;
+  right: 12px;
+  top: 84px;
+  bottom: 12px;
+  width: min(356px, calc(100vw - 24px));
+  display: flex;
+  flex-direction: column;
+  z-index: 10;
+  background: white;
+  color: #192f4f;
+  box-shadow: 0 10px 40px #142c5221;
+  border: 1px solid #d6dfeb;
+  border-radius: 17px;
+  overflow: hidden;
+  font-size: 13px;
+  line-height: 1.55;
+}
+@media (min-width: 761px) and (max-width: 920px) {
+  header .brand span,
+  header .actions .primary span {
+    display: none;
+  }
+  header .actions {
+    gap: 4px;
+  }
+  header {
+    padding-inline: 12px;
+  }
+}
+@media (max-width: 360px) {
+  header .brand {
+    font-size: 14px;
+    gap: 4px;
+  }
+  header .actions {
+    gap: 1px;
+  }
+  header .tabs button {
+    width: 29vw;
+  }
+}
+.copilot .cpHeader {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  padding: 12px 14px 6px;
+  color: #2159d6;
+  font-size: 16px;
+}
+.cpHeader strong {
+  color: #172f50;
+}
+.cpHeader button {
+  margin-left: auto;
+  color: #415676;
+}
+.cpContext {
+  border-bottom: 1px solid var(--line);
+  padding: 0 16px 14px;
+  font-size: 12px;
+  color: #526584;
+}
+.cpThread {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 12px 15px;
+  overscroll-behavior: contain;
+}
+.cpThread p,
+.cpCard {
+  padding: 10px 12px;
+  background: #f1f5fb;
+  border-radius: 4px 13px 13px 13px;
+  margin: 0 14px 10px 0;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.cpThread .cpYou {
+  margin: 0 0 10px 28px;
+  color: white;
+  background: #2255d5;
+  border-radius: 13px 4px 13px 13px;
+}
+.cpThread [role="status"] {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.cpCard {
+  display: grid;
+  gap: 10px;
+  background: #fff;
+  border: 1px solid #bfd1f4;
+  margin-right: 0;
+}
+.cpCard label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  justify-content: space-between;
+}
+.cpCard input,
+.cpCard select {
+  border: 1px solid #c5d2e5;
+  padding: 7px;
+  width: 45%;
+  border-radius: 7px;
+}
+.cpCancel {
+  color: #214eaa;
+  margin-left: auto;
+}
+.cpChoices {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+}
+.cpChoices button {
+  padding: 7px 9px;
+  background: white;
+  border: 1px solid #cbdaf8;
+  font-size: 12px;
+  color: #1b50c3;
+}
+.cpChoices button:hover {
+  background: #eff5ff;
+}
+.cpCompose {
+  display: flex;
+  padding: 5px;
+  border: 1px solid #afc2e1;
+  margin: 0 14px;
+  border-radius: 13px;
+}
+.cpCompose input {
+  flex: 1;
+  min-width: 0;
+  padding: 6px;
+}
+.cpCompose button {
+  padding: 9px;
+}
+.cpOpt,
+.copilot small {
+  color: #506482;
+  font-size: 11px;
+  padding: 8px 14px;
+}
+.copilot small {
+  text-align: center;
+}
+@media (min-width: 1100px) {
+  body:has(.copilot) main {
+    margin-right: 378px;
+    width: calc(100% - 378px);
+  }
+}
+@media (max-width: 1080px) {
+  .copilotLaunch span {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .copilot {
+    top: auto;
+    bottom: 6px;
+    right: 6px;
+    width: calc(100vw - 12px);
+    height: min(76dvh, 660px);
+  }
+  .copilot input {
+    font-size: 16px;
+  }
+  .cpChoices {
+    flex-wrap: nowrap;
+    overflow: auto;
+  }
+  .cpChoices button {
+    white-space: nowrap;
+  }
+  .copilotLaunch {
+    padding: 7px;
+  }
+}
+@media (max-height: 540px) {
+  .copilot {
+    top: 4px;
+    bottom: 4px;
+    height: auto;
+  }
+  .cpContext,
+  .copilot small {
+    display: none;
+  }
+  .cpChoices {
+    flex-wrap: nowrap;
+    overflow: auto;
+  }
+  .cpChoices button {
+    white-space: nowrap;
+  }
+}
+@media print {
+  .copilot,
+  .copilotLaunch {
+    display: none !important;
+  }
+}
