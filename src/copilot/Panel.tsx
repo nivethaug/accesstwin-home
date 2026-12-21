@@ -436,7 +436,12 @@ export default function Panel(props: Props) {
         {mm(c.chair.width)} × {mm(c.chair.length)} mm chair ·{" "}
         {c.plan.rooms.length} rooms
       </div>
-      <div className="cpThread">
+      <div
+        className="cpThread"
+        role="region"
+        aria-label="Copilot conversation"
+        tabIndex={0}
+      >
         <p>
           Hi! Welcome to AccessTwin Home. Ask me about a room, wheelchair routes
           or doorway clearance. I’ll ask before changing your plan.

@@ -75,6 +75,10 @@
   padding: 12px 15px;
   overscroll-behavior: contain;
 }
+.cpThread:focus-visible {
+  outline: 2px solid #265ce6;
+  outline-offset: -2px;
+}
 .cpThread p,
 .cpCard {
   padding: 10px 12px;
