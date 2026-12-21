@@ -17,13 +17,19 @@ const encode = (value: object) =>
   Buffer.from(JSON.stringify(value)).toString("base64url");
 const aud = "https://oauth2.googleapis.com/token";
 
-export function vertexSession(path: string) {
+export function vertexSession(
+  path: string | ((signal: AbortSignal) => Promise<string>),
+) {
   let cached: { connection: Connection; expires: number } | undefined;
   return async (signal: AbortSignal): Promise<Connection> => {
     signal.throwIfAborted();
     if (cached && cached.expires > Date.now() + 60000) return cached.connection;
     const key = account.parse(
-      JSON.parse(await readFile(path, { encoding: "utf8", signal })),
+      JSON.parse(
+        typeof path === "string"
+          ? await readFile(path, { encoding: "utf8", signal })
+          : await path(signal),
+      ),
     );
     const iat = Math.floor(Date.now() / 1000);
     const claims =

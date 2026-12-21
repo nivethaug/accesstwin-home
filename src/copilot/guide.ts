@@ -70,7 +70,7 @@ export type Command = {
   points?: P[];
   offset?: number;
   reviewIndex?: number;
-  topic?: "import" | "scale";
+  topic?: "import" | "scale" | "greeting";
 };
 type Reply = {
   text: string;
@@ -132,6 +132,12 @@ export function interpretLocal(
 ): Command {
   const t = text.toLowerCase().trim(),
     p = c.plan;
+  if (
+    /^(hi|hello|hey|hiya|good (morning|afternoon|evening))(\s+(there|copilot|access\s*twin))?[!.?\s]*$/.test(
+      t,
+    )
+  )
+    return { tool: "get_current_project", topic: "greeting" };
   const named = [...p.rooms]
     .sort((a, b) => b.name.length - a.name.length)
     .find((r) => t.includes(r.name.toLowerCase()));
@@ -447,6 +453,9 @@ export function guideRun(c: Project, command: Command) {
     get_current_project: () => ({
       reply: {
         text:
+          (command.topic === "greeting"
+            ? "Hi! Welcome to AccessTwin Home. I'm here to help you explore your plan and check wheelchair accessibility.\n\nHere's your current project.\n"
+            : "") +
           p.name +
           " · " +
           c.scenario +

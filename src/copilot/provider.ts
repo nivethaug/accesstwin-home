@@ -60,6 +60,7 @@ export type IntentContext = {
 };
 
 declare const __COPILOT_PROVIDER__: boolean;
+declare const __COPILOT_ENDPOINT__: string | undefined;
 export const providerEnabled =
   typeof __COPILOT_PROVIDER__ !== "undefined" && __COPILOT_PROVIDER__ === true;
 
@@ -74,8 +75,16 @@ export async function interpret(
 ): Promise<{ intent: Intent; guidance?: Guidance } | undefined> {
   if (!providerEnabled || signal.aborted) return;
   try {
-    const response = await fetch("/api/copilot/intent", {
+    const endpoint =
+      typeof __COPILOT_ENDPOINT__ === "string"
+        ? __COPILOT_ENDPOINT__
+        : "/api/copilot/intent";
+    const response = await fetch(endpoint, {
       method: "POST",
+      credentials: "omit",
+      redirect: "error",
+      cache: "no-store",
+      referrerPolicy: "origin",
       headers: {
         "Content-Type": "application/json",
         "X-Twin-Approval": "copilot-intent",

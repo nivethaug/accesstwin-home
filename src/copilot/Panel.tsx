@@ -257,7 +257,8 @@ export default function Panel(props: Props) {
         !explicit &&
         online &&
         providerEnabled &&
-        cmd.tool === "get_current_project"
+        cmd.tool === "get_current_project" &&
+        cmd.topic !== "greeting"
       ) {
         const hint = await interpret(
           message,
@@ -437,8 +438,8 @@ export default function Panel(props: Props) {
       </div>
       <div className="cpThread">
         <p>
-          Ask about a room, check wheelchair routes or review a doorway. I’ll
-          ask before changing your plan.
+          Hi! Welcome to AccessTwin Home. Ask me about a room, wheelchair routes
+          or doorway clearance. I’ll ask before changing your plan.
         </p>
         <div role="log" aria-live="polite">
           {lines.map((line, i) =>

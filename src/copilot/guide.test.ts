@@ -20,6 +20,25 @@ function project(overrides: Partial<Project> = {}): Project {
   };
 }
 
+it("welcomes greetings and includes the current project summary", async () => {
+  const c = project();
+  for (const greeting of [
+    "hi",
+    "Hello!",
+    "Hey there",
+    "Good morning Copilot",
+  ]) {
+    const cmd = interpretLocal(greeting, c, "preview_autofix");
+    expect(cmd).toEqual({ tool: "get_current_project", topic: "greeting" });
+    const state = await guideRun(c, cmd).start();
+    expect(state.data.reply?.text).toContain("Hi! Welcome to AccessTwin Home.");
+    expect(state.data.reply?.text).toContain("7 walls, 3 doors, 5 rooms");
+  }
+  expect(interpretLocal("Hi, check accessibility", c).tool).toBe(
+    "check_accessibility",
+  );
+});
+
 it("identifies the next prerequisite from actual geometry", () => {
   const c = project();
   expect(stage(c)).toBe("Check access");

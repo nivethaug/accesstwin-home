@@ -5,7 +5,7 @@ import { ledger } from "./src/harness/core/usage.ts";
 import { intentNames, validGuidance } from "./src/copilot/provider.ts";
 import { vertexRates, vertexSession } from "./copilot-vertex.ts";
 
-const request = z
+export const copilotRequest = z
   .object({
     text: z
       .string()
@@ -96,7 +96,7 @@ export async function routeQuestion(
   signal: AbortSignal,
   send: typeof fetch = fetch,
 ) {
-  const input = request.parse(raw);
+  const input = copilotRequest.parse(raw);
   signal.throwIfAborted();
   const deadline = AbortSignal.any([signal, AbortSignal.timeout(timeoutMs)]);
   const settle = config.usage.reserve(upper);

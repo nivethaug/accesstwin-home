@@ -142,10 +142,17 @@
   margin: 0 14px;
   border-radius: 13px;
 }
+.cpCompose:focus-within {
+  border-color: #265ce6;
+  box-shadow: 0 0 0 2px #265ce61a;
+}
 .cpCompose input {
   flex: 1;
   min-width: 0;
   padding: 6px;
+  background: transparent;
+  border: 0;
+  outline: none;
 }
 .cpCompose button {
   padding: 9px;

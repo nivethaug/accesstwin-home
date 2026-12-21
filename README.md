@@ -38,3 +38,7 @@ COPILOT_MAX_USD=0.05
 
 Use the opt-in checkbox on the loopback site. Unmatched questions, workflow stage, object counts, selection flag, scale status and previous intent may be sent to Google. Do not put sensitive details into questions. The adapter sends no plan images. The model selects a restricted tool and a guidance topic. Local checks calculate findings. The server limits requests to 32 calls, 32,000 tokens and up to USD 0.05 per process using configured list rates. Restarting resets these limits. This local adapter is not a hosted public API.
 The public test run skips one legacy asset inspection when the private development rig is absent. The shipped wheelchair and its motion tests remain included.
+
+## Hosted Copilot release
+
+The optional AWS Lambda endpoint is defined in copilot-cloud/template.yaml. It uses a separate Secrets Manager credential and persistent DynamoDB reservations with a 4,000-call lifetime cap, 250 daily calls globally, 30 per IP daily and four per IP per minute. Deploy only under authorized AWS and Google accounts. The deployment script accepts the HTTPS production origin and a credential path outside this repository. Build with PUBLIC_COPILOT_ENDPOINT set to the resulting HTTPS API URL. Without that variable the static candidate uses deterministic guidance.
