@@ -4,6 +4,12 @@ Parameters:
   PublicOrigin:
     Type: String
     AllowedPattern: "^https://[a-zA-Z0-9.-]+$"
+  SecondaryOrigin:
+    Type: String
+    Default: ""
+    AllowedPattern: "^$|^https://[a-zA-Z0-9.-]+$"
+Conditions:
+  HasSecondaryOrigin: !Not [!Equals [!Ref SecondaryOrigin, ""]]
 Resources:
   Quota:
     Type: AWS::DynamoDB::Table
@@ -67,7 +73,10 @@ Resources:
       ReservedConcurrentExecutions: 3
       Environment:
         Variables:
-          ALLOWED_ORIGINS: !Ref PublicOrigin
+          ALLOWED_ORIGINS: !If
+            - HasSecondaryOrigin
+            - !Join [",", [!Ref PublicOrigin, !Ref SecondaryOrigin]]
+            - !Ref PublicOrigin
           QUOTA_TABLE: !Ref Quota
           CREDENTIAL_SECRET: !Ref Credential
       Code:
@@ -79,7 +88,10 @@ Resources:
       Name: accesstwin-copilot
       ProtocolType: HTTP
       CorsConfiguration:
-        AllowOrigins: [!Ref PublicOrigin]
+        AllowOrigins: !If
+          - HasSecondaryOrigin
+          - [!Ref PublicOrigin, !Ref SecondaryOrigin]
+          - [!Ref PublicOrigin]
         AllowHeaders: [content-type, x-twin-approval]
         AllowMethods: [POST, OPTIONS]
         MaxAge: 600
